@@ -9,8 +9,10 @@ import (
 )
 
 // NewRouter returns the HTTP handler serving the Persend API.
-func NewRouter(logger *slog.Logger) http.Handler {
+// Note: no authentication yet — planned for Month 2 (see README known limitations).
+func NewRouter(logger *slog.Logger, ing Ingestor) http.Handler {
 	r := chi.NewRouter()
 	r.Get("/healthz", handleHealthz(logger))
+	r.Post("/v1/applications/{app_id}/messages", handleCreateMessage(ing, logger))
 	return r
 }

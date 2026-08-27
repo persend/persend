@@ -10,7 +10,7 @@ import (
 
 func TestHealthz(t *testing.T) {
 	logger := slog.New(slog.NewJSONHandler(io.Discard, nil))
-	srv := httptest.NewServer(NewRouter(logger))
+	srv := httptest.NewServer(NewRouter(logger, nil))
 	defer srv.Close()
 
 	resp, err := http.Get(srv.URL + "/healthz")

@@ -22,3 +22,4 @@ coverage.html
 # Local junk
 /tmp/
 *.log
+docker-compose.override.yml
