@@ -1,0 +1,12 @@
+version: "2"
+
+linters:
+  settings:
+    errcheck:
+      exclude-functions:
+        # Conventionally-ignored error returns: writes to in-memory writers
+        # (tabwriter, hash.Hash) and http.ResponseWriter, and deferred
+        # response-body closes.
+        - fmt.Fprintf
+        - fmt.Fprintln
+        - (io.ReadCloser).Close
